@@ -33,7 +33,7 @@ class School(BaseModel):
 class Group(BaseModel):
     id: int
     name: str
-    subject_id: int
+    subject_id: int | None = None
     is_fake: bool
 
 
@@ -80,7 +80,7 @@ class Child(BaseModel):
     sudir_account_exists: bool
     sudir_login: Any
     is_legal_representative: bool
-    parallel_curriculum_id: int
+    parallel_curriculum_id: int | None = None
     contingent_guid: str
     enrollment_date: str
     service_type_id: int
