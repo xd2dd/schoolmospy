@@ -8,13 +8,13 @@ from pydantic import BaseModel
 class _Profile(BaseModel):
     last_name: str
     first_name: str
-    middle_name: str
+    middle_name: str | None = None
     birth_date: str
     sex: str
     user_id: int
     id: int
-    phone: str
-    email: str
+    phone: str | None = None
+    email: str | None = None
     snils: str
     type: str
 
@@ -33,7 +33,7 @@ class School(BaseModel):
 class Group(BaseModel):
     id: int
     name: str
-    subject_id: int
+    subject_id: int | None = None
     is_fake: bool
 
 
@@ -41,11 +41,11 @@ class Representative(BaseModel):
     person_id: str
     last_name: str
     first_name: str
-    middle_name: str
+    middle_name: str | None = None
     type_id: int
     type: str
-    email: str | None
-    phone: str
+    email: str | None = None
+    phone: str | None = None
     snils: str
 
 
@@ -59,13 +59,13 @@ class Section(BaseModel):
 class Child(BaseModel):
     last_name: str
     first_name: str
-    middle_name: str
+    middle_name: str | None = None
     birth_date: str
     sex: str
     user_id: int
     id: int
-    phone: str
-    email: str
+    phone: str | None = None
+    email: str | None = None
     snils: str
     type: Any
     school: School
@@ -80,7 +80,7 @@ class Child(BaseModel):
     sudir_account_exists: bool
     sudir_login: Any
     is_legal_representative: bool
-    parallel_curriculum_id: int
+    parallel_curriculum_id: int | None = None
     contingent_guid: str
     enrollment_date: str
     service_type_id: int
